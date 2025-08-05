@@ -1,0 +1,19 @@
+---
+import Head from "../components/basehead.astro";
+import Nav from "../components/nav.astro";
+const { title } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<Head title={title} />
+	</head>
+	<body>
+		<Nav />
+		<main>
+			<article>
+				<slot />
+			</article>
+		</main>
+	</body>
+</html>

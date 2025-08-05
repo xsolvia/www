@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from "astro";
+import { CollectionEntry, getCollection, render } from "astro:content";
+import Base from "../../layouts/base.astro";
+
+export const getStaticPaths = (async () => {
+	const projects = await getCollection("projects");
+	return projects.map((project) => ({
+		params: { id: project.id },
+		props: { project },
+	}));
+}) satisfies GetStaticPaths;
+interface Props {
+	project: CollectionEntry<"projects">;
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<Base>
+	<h1>{project.data.name}</h1>
+	<p>Description: {project.data.description}</p>
+	<Content />
+	<p>Maintained: {project.data.maintained ? "Yes" : "No"}</p>
+	<a href={project.data.repo}>Git Repository</a>
+	{
+		project.data.tag != null && (
+			<a href={"/posts?tags=" + project.data.tag.join(",")}>Relevant Posts</a>
+		)
+	}
+	{project.data.tools.map((tool) => <p>{tool}</p>)}
+</Base>

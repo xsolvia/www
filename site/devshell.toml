@@ -1,0 +1,15 @@
+# https://numtide.github.io/devshell
+[[commands]]
+package = "nodejs"
+name = "node"
+help = "NodeJS"
+
+[[commands]]
+package = "yarn-berry"
+name = "yarn"
+help = "Yarn"
+
+[devshell]
+packages = [
+  "astro-language-server"
+]
